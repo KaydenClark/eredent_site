@@ -47,6 +47,8 @@ export class Terrain {
         uSunDir: { value: new THREE.Vector3(1, 0, 0) }, uSunColor: { value: new THREE.Color(1, 0.96, 0.9) },
         uAbyss: { value: new THREE.Color(0.012, 0.045, 0.11) },
         uMoonDir: { value: [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 1, 0)] }, uMoonLight: { value: [0, 0] },
+        uMoonTint: { value: [new THREE.Color(0.55, 0.62, 0.75), new THREE.Color(0.55, 0.62, 0.75)] },
+        uOcc: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uSunAngR: { value: 0.0048 },
         uTime: { value: 0 }, uExposure: { value: 1.3 }
       }
     });

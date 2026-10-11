@@ -23,9 +23,9 @@
   <button id="hide" aria-expanded="true">Hide</button>
   <h2>Survey</h2>
 
-  <div class="seg" role="group" aria-label="Planet size">
-    <button id="sz-small" aria-pressed="true">Small world<br><span>Lake Veir = Bonneville</span></button>
-    <button id="sz-earth" aria-pressed="false">Earth-sized<br><span>land scaled up</span></button>
+  <div class="seg" role="group" aria-label="Which system">
+    <button id="v-kiros" aria-pressed="true">Kiros<br><span>Earth-sized, two moons</span></button>
+    <button id="v-wurth" aria-pressed="false">Wurth<br><span>Kiros is its one moon</span></button>
   </div>
 
   <dl id="stats"></dl>
@@ -38,7 +38,7 @@
   <div class="toggles">
     <label><input id="clock" type="checkbox" checked> Let time pass</label>
     <label><input id="clouds" type="checkbox" checked> Clouds</label>
-    <label><input id="moons" type="checkbox" checked> Moons</label>
+    <label><input id="moons" type="checkbox" checked> <span id="moons-label">Moons</span></label>
     <label><input id="detail" type="checkbox" checked> Fine detail</label>
   </div>
 
@@ -57,10 +57,31 @@
       <option value="inner-sea">Inner sea between Fiira and Roan</option>
       <option value="outer">Outer ocean, west of Ender</option>
       <option value="north">Northern islands and the Ice Sea</option>
+      <optgroup id="kiros-places" label="The moons">
+        <option value="kiros-system">Kiros and both moons from afar</option>
+      </optgroup>
+      <optgroup id="wurth-places" label="Wurth" hidden disabled>
+        <option value="wurth-system">Wurth and Kiros from afar</option>
+        <option value="wurth-orbit">Kiros against Wurth</option>
+        <option value="wurth-veir">Wurth over Lake Veir</option>
+        <option value="wurth-outer">Wurth over the outer ocean</option>
+        <option value="wurth-north">Wurth over the northern islands</option>
+      </optgroup>
     </select>
   </div>
 
   <p class="note" id="note"></p>
+</section>
+
+<section class="panel phys" id="phys" aria-label="Orbits and days">
+  <button id="phys-hide" aria-expanded="true">Hide</button>
+  <h2>Orbits &amp; days</h2>
+  <p class="lede">Change the inputs; the rest follows from real physics (Kepler, tides, Roche and Hill limits, eclipse geometry). The 3D view moves with it.</p>
+  <div id="phys-controls"></div>
+  <div class="prow"><label for="speed">Time speed</label><input type="range" id="speed" min="1.5" max="6" step="0.05"><span class="num"><output id="speed-out"></output></span></div>
+  <button id="phys-reset" class="ghost">Reset this system</button>
+  <h2 class="sub">What that does</h2>
+  <div id="phys-out" aria-live="polite"></div>
 </section>
 
 <aside class="hud" id="hud" aria-live="off"></aside>

@@ -54,5 +54,17 @@ straight down from orbit and tilts toward the horizon on its own as it gets clos
 4. Ground level (walk and fly cameras, instanced vegetation): not started.
 5. Life and sound: not started.
 
-The planet-size toggle (small world or Earth-sized) and every "Proposed" value in the spec are runtime or
-`config.json` settings; see `src/settings.js` and `pipeline/config.json`.
+## Two systems to compare
+
+The Survey panel switches between two systems; the Orbits & days panel on the right edits either one.
+
+- **Kiros**: Kiros as a planet (Earth-sized by default) with its two canon moons (half and a third of our Moon).
+- **Wurth**: a large planet, Wurth (Jupiter-like by default; presets for Saturn-like, Neptune-like, super-Earth and
+  Earth twin), with Kiros (Moon-sized by default) as its one moon, tidally locked unless you unlock it.
+
+You set physical inputs: sizes, densities, masses, orbit distances, day length, tilt and year. `src/physics.js`
+derives the rest: orbit periods (Kepler's third law), how big each body looks in the sky, tides, Roche and Hill
+limits, eclipse seasons, moonlight, and how long a spin lasts before tides lock it. `src/system.js` moves the sun,
+moons and Wurth through Kiros's sky from those numbers, so phases, moonrise and eclipses come out of the geometry.
+Inputs are saved in the browser; open a system directly with `?view=kiros` or `?view=wurth`. Every value outside the
+spec's canon is proposed; build-time values are in `pipeline/config.json`.
